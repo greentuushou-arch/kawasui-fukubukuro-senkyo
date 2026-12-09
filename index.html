@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>スタッフ4名による 幸せ福袋総選挙｜うなぎ屋かわすい</title>
+<title>かわすい5名による 幸せ福袋総選挙｜うなぎ屋かわすい</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Dela+Gothic+One&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Shippori+Mincho+B1:wght@700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    かわすい 幸せ福袋総選挙（企画書ラフの白×赤×黒・手書き感をベースに）
@@ -22,7 +22,7 @@
   --cream:#f3eee4;
   --line:#e2dbcf;
   --goth:"Noto Sans JP","Hiragino Sans",sans-serif;
-  --heavy:"Dela Gothic One","Noto Sans JP",sans-serif;
+  --heavy:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
   --hand:"Noto Sans JP","Hiragino Sans",sans-serif;
   --gold:#f5b800;
   --num:"Jost","Noto Sans JP",sans-serif;
@@ -482,6 +482,34 @@ section[id]{scroll-margin-top:60px}
   .btn{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.fv__stamp,.box.is-in .box__card{animation:none;opacity:1}}
+/* ===== v8：5名・タイトル明朝・写真入り ===== */
+.is-photo{border:0;background:#efe9de}
+.is-photo::after{content:none!important}
+.is-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lu__ph.is-photo{border-bottom:3px solid #000}
+/* タイトルは明朝。影・縁取りなし、傾けない */
+.bt{font-weight:700}
+.bt>span{transform:none;text-shadow:none!important}
+.bt__pre{font-family:var(--goth);font-weight:700;letter-spacing:.1em}
+.bt__main{color:#ffe14d;letter-spacing:.02em}
+.bt__sub{color:#fff;letter-spacing:.02em}
+@keyframes slamt{0%{opacity:0;transform:scale(1.6)}100%{opacity:1;transform:none}}
+.h2,.bag__ttl,.aim__ttl,.gift__pre{font-family:var(--heavy);font-weight:700}
+.vote .h2{text-shadow:none}
+/* 5名の並べ方：PCは3＋2、スマホは2＋2＋1（最後は中央） */
+.lineup{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lineup li{grid-column:span 2}
+.voice__txt q,.bag__catch{word-break:auto-phrase}
+.lineup li:nth-child(4){grid-column:2/4}
+.list li:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+@media (min-width:1180px){
+  .cand a:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
+}
+@media (max-width:480px){
+  .lineup{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lineup li:nth-child(4){grid-column:span 2}
+  .lineup li:nth-child(5){grid-column:2/4}
+}
 </style>
 </head>
 <body>
@@ -489,29 +517,31 @@ section[id]{scroll-margin-top:60px}
 <aside class="side side-l" aria-label="ページ内メニュー">
   <div class="side-in">
     <a class="side__logo" href="https://www.rakuten.co.jp/kawasui/"><img src="images/logo-kawasui.png" alt="うなぎ屋かわすい" width="960" height="160"></a>
-    <p class="bt bt--side"><span class="bt__pre">スタッフ<b>4</b>名による</span><span class="bt__main">幸せ福袋</span><span class="bt__sub">総選挙<em>！</em></span></p>
+    <p class="bt bt--side"><span class="bt__pre">かわすい<b>5</b>名による</span><span class="bt__main">幸せ福袋</span><span class="bt__sub">総選挙<em>!</em></span></p>
     <p class="side__date">開催期間<br><b>20XX.XX.XX</b> 〜 <b>XX.XX</b></p>
     <nav class="guide">
-      <a href="#list"><span>4</span>4つの福袋を見る</a>
+      <a href="#list"><span>5</span>5つの福袋を見る</a>
       <a href="#bag-a"><span>A</span>時短で楽ちん福袋</a>
       <a href="#bag-b"><span>B</span>うなぎ七変化福袋</a>
       <a href="#bag-c"><span>C</span>1週間の主役福袋</a>
       <a href="#bag-d"><span>D</span>おすすめボリューム福袋</a>
+      <a href="#bag-e"><span>E</span>社長のごちそう福袋</a>
       <a class="g2" href="#vote"><span>票</span>購入がそのまま一票に</a>
       <a class="g2" href="#gift"><span>賞</span>抽選で5,000円OFF</a>
     </nav>
   </div>
 </aside>
 
-<!-- ===== PC 右レール：候補者4名（写真）と抽選 ===== -->
-<aside class="side side-r" aria-label="エントリー4名と抽選">
+<!-- ===== PC 右レール：候補者5名（写真）と抽選 ===== -->
+<aside class="side side-r" aria-label="エントリー5名と抽選">
   <div class="side-in">
-    <p class="side-r__ttl">エントリー4名</p>
+    <p class="side-r__ttl">エントリー5名</p>
     <div class="cand">
-      <a href="#bag-a"><b>A</b><div class="ph ph--face"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div><span class="nm">雑賀<br>時短で楽ちん</span><span class="pr">6,980<small>円</small></span></a>
-      <a href="#bag-b"><b>B</b><div class="ph ph--face"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div><span class="nm">山本<br>うなぎ七変化</span><span class="pr">11,500<small>円</small></span></a>
-      <a href="#bag-c"><b>C</b><div class="ph ph--face"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div><span class="nm">江川<br>1週間の主役</span><span class="pr">12,960<small>円</small></span></a>
-      <a href="#bag-d"><b>D</b><div class="ph ph--face"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div><span class="nm">小林<br>ボリューム</span><span class="pr">16,000<small>円</small></span></a>
+      <a href="#bag-a"><b>A</b><div class="ph ph--face is-photo"><img src="images/staff/a-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">雑賀<br>時短で楽ちん</span><span class="pr">6,980<small>円</small></span></a>
+      <a href="#bag-b"><b>B</b><div class="ph ph--face is-photo"><img src="images/staff/b-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">山本<br>うなぎ七変化</span><span class="pr">11,500<small>円</small></span></a>
+      <a href="#bag-c"><b>C</b><div class="ph ph--face is-photo"><img src="images/staff/c-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">江川<br>1週間の主役</span><span class="pr">12,960<small>円</small></span></a>
+      <a href="#bag-d"><b>D</b><div class="ph ph--face is-photo"><img src="images/staff/d-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">小林<br>ボリューム</span><span class="pr">16,000<small>円</small></span></a>
+      <a href="#bag-e"><b>E</b><div class="ph ph--face is-photo"><img src="images/staff/e-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">社長<br>ごちそう</span><span class="pr">20,000<small>円</small></span></a>
     </div>
     <a class="side-gift" href="#gift">
       <small>No.1福袋の購入者から<br>抽選5名様に</small>
@@ -531,35 +561,41 @@ section[id]{scroll-margin-top:60px}
   <!-- ===== FV ===== -->
   <section class="fv">
     <span class="stage" aria-hidden="true"></span>
-    <h1 class="bt"><span class="bt__pre">スタッフ<b>4</b>名による</span><span class="bt__main">幸せ福袋</span><span class="bt__sub">総選挙<em>！</em></span></h1>
+    <h1 class="bt"><span class="bt__pre">かわすい<b>5</b>名による</span><span class="bt__main">幸せ福袋</span><span class="bt__sub">総選挙<em>!</em></span></h1>
     <p class="bt__catch"><span class="nw">みなさんの一票で</span><span class="nw"><b>No.1</b>が決まります！</span></p>
 
     <p class="fv__q">どんな福袋なら、お客様に<b>一番喜んでもらえる</b>だろう？</p>
-    <p class="fv__q2">スタッフ4名が、本気で考えました。</p>
+    <p class="fv__q2">社長とスタッフが、本気で考えました。</p>
     <ul class="lineup">
       <li style="--i:0"><a href="#bag-a">
         <p class="lu__no">エントリー<b>A</b></p>
-        <div class="ph lu__ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div>
+        <div class="ph lu__ph is-photo"><img src="images/staff/a-fv.jpg" alt="雑賀" width="600" height="600"></div>
         <p class="lu__nm"><small>楽天市場店長</small>雑賀</p>
         <p class="lu__say">忙しい日も、うなぎを楽しんでほしい</p>
       </a></li>
       <li style="--i:1"><a href="#bag-b">
         <p class="lu__no">エントリー<b>B</b></p>
-        <div class="ph lu__ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div>
+        <div class="ph lu__ph is-photo"><img src="images/staff/b-fv.jpg" alt="山本" width="600" height="600"></div>
         <p class="lu__nm"><small><span class="nw">卸し販売部</span> <span class="nw">営業担当</span></small>山本</p>
         <p class="lu__say">いろんな食べ方を見つけてほしい</p>
       </a></li>
       <li style="--i:2"><a href="#bag-c">
         <p class="lu__no">エントリー<b>C</b></p>
-        <div class="ph lu__ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div>
+        <div class="ph lu__ph is-photo"><img src="images/staff/c-fv.jpg" alt="江川" width="600" height="600"></div>
         <p class="lu__nm"><small>受注担当</small>江川</p>
         <p class="lu__say">毎日の献立の悩みを軽くしたい</p>
       </a></li>
       <li style="--i:3"><a href="#bag-d">
         <p class="lu__no">エントリー<b>D</b></p>
-        <div class="ph lu__ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div>
+        <div class="ph lu__ph is-photo"><img src="images/staff/d-fv.jpg" alt="小林" width="600" height="600"></div>
         <p class="lu__nm"><small>出荷担当</small>小林</p>
         <p class="lu__say">見た目から大満足してほしい</p>
+      </a></li>
+      <li style="--i:4"><a href="#bag-e">
+        <p class="lu__no">エントリー<b>E</b></p>
+        <div class="ph lu__ph is-photo"><img src="images/staff/e-fv.jpg" alt="社長" width="600" height="600"></div>
+        <p class="lu__nm"><small>うなぎ屋かわすい</small>社長</p>
+        <p class="lu__say">うなぎも旬のカニも味わってほしい</p>
       </a></li>
     </ul>
   </section>
@@ -571,15 +607,16 @@ section[id]{scroll-margin-top:60px}
     <p class="term__s">1か月限定。あなたの一票で、No.1が決まります！</p>
   </div>
 
-  <!-- ===== 4つの福袋（一覧） ===== -->
+  <!-- ===== 5つの福袋（一覧） ===== -->
   <section class="sec" id="list">
-    <h2 class="h2"><b>4</b>人の答えが、<br><span class="uline"><b>4</b>つの福袋</span>になりました。</h2>
-    <p class="lead">それぞれの想いから生まれた4つの「幸せ福袋」。どの福袋が、いちばん喜んでもらえるでしょうか？</p>
+    <h2 class="h2"><b>5</b>人の答えが、<br><span class="uline"><b>5</b>つの福袋</span>になりました。</h2>
+    <p class="lead">それぞれの想いから生まれた5つの「幸せ福袋」。どの福袋が、いちばん喜んでもらえるでしょうか？</p>
     <ul class="list">
-      <li><a href="#bag-a"><div class="ph ph--item"><span>商品写真</span></div><p class="lt"><b>A</b><span>時短で楽ちん福袋</span></p><span class="by">楽天市場店長 雑賀</span><span class="pr">6,980<small>円</small></span><span class="go">中身を見る</span></a></li>
-      <li><a href="#bag-b"><div class="ph ph--item"><span>商品写真</span></div><p class="lt"><b>B</b><span>食べ尽くせ！うなぎ七変化福袋</span></p><span class="by">営業担当 山本</span><span class="pr">11,500<small>円</small></span><span class="go">中身を見る</span></a></li>
-      <li><a href="#bag-c"><div class="ph ph--item"><span>商品写真</span></div><p class="lt"><b>C</b><span>1週間の主役はこれで決まり！福袋</span></p><span class="by">受注担当 江川</span><span class="pr">12,960<small>円</small></span><span class="go">中身を見る</span></a></li>
-      <li><a href="#bag-d"><div class="ph ph--item"><span>商品写真</span></div><p class="lt"><b>D</b><span>おすすめ<wbr>ボリューム福袋</span></p><span class="by">出荷担当 小林</span><span class="pr">16,000<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-a"><div class="ph ph--item is-photo"><img src="images/staff/a-list.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>A</b><span>時短で楽ちん福袋</span></p><span class="by">楽天市場店長 雑賀</span><span class="pr">6,980<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-b"><div class="ph ph--item is-photo"><img src="images/staff/b-list.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>B</b><span>食べ尽くせ！うなぎ七変化福袋</span></p><span class="by">営業担当 山本</span><span class="pr">11,500<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-c"><div class="ph ph--item is-photo"><img src="images/staff/c-list.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>C</b><span>1週間の主役はこれで決まり！福袋</span></p><span class="by">受注担当 江川</span><span class="pr">12,960<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-d"><div class="ph ph--item is-photo"><img src="images/staff/d-list.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>D</b><span>おすすめ<wbr>ボリューム福袋</span></p><span class="by">出荷担当 小林</span><span class="pr">16,000<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-e"><div class="ph ph--item is-photo"><img src="images/staff/e-list.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>E</b><span>社長のごちそう福袋</span></p><span class="by">社長</span><span class="pr">20,000<small>円</small></span><span class="go">中身を見る</span></a></li>
     </ul>
   </section>
 
@@ -588,7 +625,7 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.A</p>
     <div class="bag__head"><span class="bag__letter">A</span><h2 class="bag__ttl">時短で<br>楽ちん福袋</h2></div>
     <p class="bag__catch">忙しい日のごはんに。温めるだけで<span class="uline">うなぎのごちそう！</span></p>
-    <div class="ph ph--item bag__img"><span>商品写真（撮影予定）<small>蒲焼きカット・きざみうなぎ・焼きおにぎり</small></span></div>
+    <div class="ph ph--item bag__img is-photo"><img src="images/staff/a-box.jpg" alt="時短で楽ちん福袋の中身" width="1200" height="900" loading="lazy"></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
@@ -604,7 +641,7 @@ section[id]{scroll-margin-top:60px}
         <p class="price__tax">税込</p>
       </div>
       <div class="voice">
-        <div class="ph ph--face"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div>
+        <div class="ph ph--face is-photo"><img src="images/staff/a-face.jpg" alt="" width="400" height="400" loading="lazy"></div>
         <p class="voice__by"><small>楽天市場店長</small>雑賀のひとこと</p>
         <div class="voice__txt">
           <q>夕飯を作る時間がない日に、重宝する3品です！</q>
@@ -620,14 +657,14 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.B</p>
     <div class="bag__head"><span class="bag__letter">B</span><h2 class="bag__ttl">食べ尽くせ！<br>うなぎ七変化福袋</h2></div>
     <p class="bag__catch">うなぎは自由な食べ物！あなたの<span class="uline">「推し食べ方」</span>を見つけて！</p>
-    <div class="ph ph--item bag__img"><span>商品写真（撮影予定）<small>蒲焼きカット・白焼きカット・薬味4種</small></span></div>
+    <div class="ph ph--item bag__img is-photo"><img src="images/staff/b-box.jpg" alt="うなぎ七変化福袋の中身" width="1200" height="900" loading="lazy"></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
         <ul>
           <li>蒲焼きカット 80g×6枚</li>
           <li>白焼きカット 80g×4枚</li>
-          <li>薬味の小袋：きざみわさび20・たれ10・ポン酢4・山椒10</li>
+          <li>薬味の小袋：きざみわさび10・たれ6・ポン酢2・山椒5</li>
         </ul>
       </div>
       <p class="ways-ttl">組み合わせ次第で、食べ方は無限大</p>
@@ -643,7 +680,7 @@ section[id]{scroll-margin-top:60px}
         <p class="price__tax">税込</p>
       </div>
       <div class="voice">
-        <div class="ph ph--face"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div>
+        <div class="ph ph--face is-photo"><img src="images/staff/b-face.jpg" alt="" width="400" height="400" loading="lazy"></div>
         <p class="voice__by"><small>卸し販売部 営業担当</small>山本のひとこと</p>
         <div class="voice__txt">
           <q>あなたの「推し食べ方」を見つけてください！</q>
@@ -659,7 +696,7 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.C</p>
     <div class="bag__head"><span class="bag__letter">C</span><h2 class="bag__ttl">1週間の主役は<br>これで決まり！福袋</h2></div>
     <p class="bag__catch"><span>「今日、何食べたい？」「なんでもいいよ〜！」</span><span>…それが<span class="uline">一番困るのよ！</span></span></p>
-    <div class="ph ph--item bag__img"><span>商品写真（撮影予定）<small>蒲焼きカット・鮭・さば・ラーメン・海苔・しらす・焼きおにぎり</small></span></div>
+    <div class="ph ph--item bag__img is-photo"><img src="images/staff/c-box.jpg" alt="1週間の主役福袋の中身" width="1200" height="900" loading="lazy"></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
@@ -685,7 +722,7 @@ section[id]{scroll-margin-top:60px}
         <p class="price__tax">税込　「イーフク・クローゼロ」にちなんだ価格です</p>
       </div>
       <div class="voice">
-        <div class="ph ph--face"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div>
+        <div class="ph ph--face is-photo"><img src="images/staff/c-face.jpg" alt="" width="400" height="400" loading="lazy"></div>
         <p class="voice__by"><small>受注担当</small>江川のひとこと</p>
         <div class="voice__txt">
           <q>食べ盛り3人の子どもを育てる主婦が選びました！</q>
@@ -701,7 +738,7 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.D</p>
     <div class="bag__head"><span class="bag__letter">D</span><h2 class="bag__ttl">おすすめ<br>ボリューム福袋</h2></div>
     <p class="bag__catch">見た目からして大満足！<span class="uline">ふっくら肉厚</span>のメガサイズ。</p>
-    <div class="ph ph--item bag__img"><span>商品写真（撮影予定）<small>長焼きメガサイズ・きざみ・蒸し牡蠣</small></span></div>
+    <div class="ph ph--item bag__img is-photo"><img src="images/staff/d-box.jpg" alt="おすすめボリューム福袋の中身" width="1200" height="900" loading="lazy"></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
@@ -717,7 +754,7 @@ section[id]{scroll-margin-top:60px}
         <p class="price__tax">税込</p>
       </div>
       <div class="voice">
-        <div class="ph ph--face"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 100c0-26 19-42 42-42s42 16 42 42z"/></svg></div>
+        <div class="ph ph--face is-photo"><img src="images/staff/d-face.jpg" alt="" width="400" height="400" loading="lazy"></div>
         <p class="voice__by"><small>出荷担当</small>小林のひとこと</p>
         <div class="voice__txt">
           <q>見た目も食べ応えも、自慢の福袋です！</q>
@@ -725,6 +762,45 @@ section[id]{scroll-margin-top:60px}
         </div>
       </div>
       <a class="btn" href="#" data-todo="福袋Dの商品URL">この福袋に一票（購入する）</a>
+    </div>
+  </section>
+
+  <!-- ===== E 社長 ===== -->
+  <section class="bag" id="bag-e">
+    <p class="bag__no">エントリーNo.E</p>
+    <div class="bag__head"><span class="bag__letter">E</span><h2 class="bag__ttl">社長の<br>ごちそう福袋</h2></div>
+    <p class="bag__catch">うなぎ屋のうなぎに、<span class="uline">旬のズワイガニ</span>まで。</p>
+    <div class="ph ph--item bag__img is-photo"><img src="images/staff/e-box.jpg" alt="社長のごちそう福袋の中身" width="1200" height="900" loading="lazy"></div>
+    <div class="bag__body">
+      <div class="inbox">
+        <p class="inbox__l">福袋の中身</p>
+        <ul>
+          <li>蒲焼きカット 500g</li>
+          <li>ズワイ棒ポーション 500g</li>
+          <li>蒸し牡蠣 500g×2袋</li>
+          <li>辛い鮭×3</li>
+        </ul>
+      </div>
+      <p class="ways-ttl">社長のおすすめ</p>
+      <ul class="week">
+        <li><b>うなぎ</b>カット500g</li>
+        <li><b>ズワイガニ</b>カニしゃぶ</li>
+        <li><b>イチオシ</b>辛い鮭</li>
+      </ul>
+      <div class="price">
+        <p class="price__was">約<b>24,810</b>円相当が</p>
+        <p class="price__now"><i>特別<br>価格</i><b>20,000</b><small>円</small></p>
+        <p class="price__tax">税込</p>
+      </div>
+      <div class="voice">
+        <div class="ph ph--face is-photo"><img src="images/staff/e-face.jpg" alt="" width="400" height="400" loading="lazy"></div>
+        <p class="voice__by"><small>うなぎ屋かわすい</small>社長のひとこと</p>
+        <div class="voice__txt">
+          <q>うなぎ屋として、うなぎは外せない！</q>
+          便利なカットタイプをたっぷり500g入れました。これからの季節にぴったりのズワイガニは、食べやすいポーションタイプなのでカニしゃぶがおすすめです。そして個人的にイチオシなのが「辛い鮭」。昔懐かしい、焼いたら塩で真っ白になるあの鮭がお好きな方に！
+        </div>
+      </div>
+      <a class="btn" href="#" data-todo="福袋Eの商品URL">この福袋に一票（購入する）</a>
     </div>
   </section>
 
@@ -742,7 +818,7 @@ section[id]{scroll-margin-top:60px}
         <text x="130" y="118" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-weight="900" font-size="22" fill="#d8231b" letter-spacing="2">福袋総選挙</text>
       </svg>
     </div>
-    <p class="vote__txt">4つの福袋を<b>1か月限定</b>で販売。買っていただくことで、その福袋に<b>投票したこと</b>になります。期間中は途中経過もお知らせします。どの福袋が選ばれるのか、一緒に楽しみましょう！</p>
+    <p class="vote__txt">5つの福袋を<b>1か月限定</b>で販売。買っていただくことで、その福袋に<b>投票したこと</b>になります。期間中は途中経過もお知らせします。どの福袋が選ばれるのか、一緒に楽しみましょう！</p>
     <div class="board" id="board">
       <p class="board__l">福袋ランキング <span>途中経過</span></p>
       <p class="board__s">期間中、この掲示板で順位を発表します</p>
@@ -752,6 +828,7 @@ section[id]{scroll-margin-top:60px}
         <li><span class="flap flap--rank">2<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
         <li><span class="flap flap--rank">3<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
         <li><span class="flap flap--rank">4<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
+        <li><span class="flap flap--rank">5<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
       </ol>
     </div>
   </section>
@@ -775,8 +852,8 @@ section[id]{scroll-margin-top:60px}
   <!-- ===== 目指すこと ===== -->
   <section class="aim">
     <h2 class="aim__ttl">この企画で目指すこと</h2>
-    <p class="aim__txt">福袋を売ることだけが目的ではありません。スタッフ自身がお客様のことを考え、<b>「どうしたら喜んでもらえるだろう？」</b>から商品をつくりました。お客様に選んでいただいた結果は、次の商品づくりに活かしていきます。<b>かわすいとお客様が、一緒に作る福袋企画です。</b></p>
-    <a class="btn btn--ink" href="#list">4つの幸せ福袋を見てみる</a>
+    <p class="aim__txt">福袋を売ることだけが目的ではありません。社長とスタッフ一人ひとりがお客様のことを考え、<b>「どうしたら喜んでもらえるだろう？」</b>から商品をつくりました。お客様に選んでいただいた結果は、次の商品づくりに活かしていきます。<b>かわすいとお客様が、一緒に作る福袋企画です。</b></p>
+    <a class="btn btn--ink" href="#list">5つの幸せ福袋を見てみる</a>
   </section>
 
   <footer class="foot">
@@ -827,14 +904,14 @@ section[id]{scroll-margin-top:60px}
 })();
 
 // ===== 途中経過のパタパタ掲示板 =====
-// 順位が決まったら RANKING に 1位から順に A〜D を入れる（例：['C','A','D','B']）。
-// 空のままなら「発表をお楽しみに」を表示。確認用に、URLの末尾に ?rank=CADB を付けるとその順位で表示されます。
+// 順位が決まったら RANKING に 1位から順に A〜E を入れる（例：['C','A','E','D','B']）。
+// 空のままなら「発表をお楽しみに」を表示。確認用に、URLの末尾に ?rank=CAEDB を付けるとその順位で表示されます。
 var RANKING = [];
 (function(){
-  var NAMES = {A:'時短で楽ちん福袋', B:'うなぎ七変化福袋', C:'1週間の主役福袋', D:'おすすめボリューム福袋'};
+  var NAMES = {A:'時短で楽ちん福袋', B:'うなぎ七変化福袋', C:'1週間の主役福袋', D:'おすすめボリューム福袋', E:'社長のごちそう福袋'};
   var WAIT = '発表をお楽しみに';
-  var SPIN = ['集計中…', '時短で楽ちん福袋', 'うなぎ七変化福袋', '1週間の主役福袋', 'おすすめボリューム福袋', '？？？'];
-  var q = (location.search.match(/[?&]rank=([ABCD]{1,4})/i) || [])[1];
+  var SPIN = ['集計中…', '時短で楽ちん福袋', 'うなぎ七変化福袋', '1週間の主役福袋', 'おすすめボリューム福袋', '社長のごちそう福袋', '？？？'];
+  var q = (location.search.match(/[?&]rank=([A-E]{1,5})/i) || [])[1];
   var order = q ? q.toUpperCase().split('') : RANKING;
   var board = document.getElementById('board');
   if (!board) return;
@@ -855,7 +932,7 @@ var RANKING = [];
     [].forEach.call(rows, function(li, r){
       var ltr = order[r] || '';
       setTimeout(function(){
-        flip(li.querySelector('.flap--ltr'), ['A', 'B', 'C', 'D', '？'], ltr || '？', 7, 110);
+        flip(li.querySelector('.flap--ltr'), ['A', 'B', 'C', 'D', 'E', '？'], ltr || '？', 7, 110);
         flip(li.querySelector('.flap--name'), SPIN, ltr && NAMES[ltr] ? NAMES[ltr] : WAIT, 7, 130);
       }, r * 450);
     });
