@@ -513,7 +513,37 @@ section[id]{scroll-margin-top:60px}
   .lineup li:nth-child(4){grid-column:span 2}
   .lineup li:nth-child(5){grid-column:2/4}
 }
+
+/* 福袋の紙袋カバー → 画面に入るとはじけて写真が出る（家具のソムリエSSと同じ動き） */
+.bag__img{overflow:hidden}
+.fbag{display:none}
+.js-fk .fbag{display:block;position:absolute;inset:0;cursor:pointer;z-index:2}
+.fbag__q{position:absolute;width:50%;height:50%;
+  background:repeating-linear-gradient(90deg,#0000 0 22px,#0000000d 22px 24px),linear-gradient(180deg,#a90d19 0 13%,#8a0a14 13% 14.5%,#d4111f 14.5% 100%);
+  background-size:200% 200%;transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .7s}
+.fbag__q--tl{left:0;top:0;background-position:0 0}
+.fbag__q--tr{right:0;top:0;background-position:100% 0}
+.fbag__q--bl{left:0;bottom:0;background-position:0 100%}
+.fbag__q--br{right:0;bottom:0;background-position:100% 100%}
+.fbag__hd{position:absolute;left:50%;top:2%;width:34%;height:18%;margin-left:-17%;border:6px solid #f3d9a4;border-bottom:0;border-radius:60% 60% 0 0;transition:opacity .3s}
+.fbag__lb{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);color:#fff;font-family:var(--heavy);font-weight:700;font-size:min(24vw,130px);line-height:1;letter-spacing:.08em;white-space:nowrap;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .45s}
+.fbag__sub{position:absolute;left:50%;top:37%;transform:translateX(-50%);color:#fff;font-weight:700;font-size:min(7vw,36px);line-height:1;letter-spacing:.06em;white-space:nowrap;transition:opacity .3s}
+.fbag__sub em{font-family:var(--num);font-style:normal;font-weight:700;font-size:1.25em;color:#ffe14d;margin-left:.15em}
+.fbag__bits{position:absolute;left:50%;top:54%;width:0;height:0}
+.fbag__bits i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:2px;background:var(--c);opacity:0}
+.fbag.is-pop{pointer-events:none}
+.fbag.is-pop .fbag__q--tl{transform:translate(-70%,-70%) rotate(-25deg);opacity:0}
+.fbag.is-pop .fbag__q--tr{transform:translate(70%,-70%) rotate(25deg);opacity:0}
+.fbag.is-pop .fbag__q--bl{transform:translate(-70%,70%) rotate(20deg);opacity:0}
+.fbag.is-pop .fbag__q--br{transform:translate(70%,70%) rotate(-20deg);opacity:0}
+.fbag.is-pop .fbag__hd,.fbag.is-pop .fbag__sub{opacity:0}
+.fbag.is-pop .fbag__lb{transform:translate(-50%,-50%) scale(1.6);opacity:0}
+.fbag.is-pop .fbag__bits i{animation:fbagbit .8s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes fbagbit{0%{opacity:1;transform:rotate(var(--a)) translateX(0) rotate(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) rotate(220deg)}}
+.fbag.is-gone{display:none}
+@media (prefers-reduced-motion:reduce){.js-fk .fbag{display:none}}
 </style>
+<script>document.documentElement.classList.add("js-fk")</script>
 </head>
 <body>
 <!-- ===== PC 左レール：ページ内メニュー ===== -->
@@ -646,7 +676,7 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.A</p>
     <div class="bag__head"><span class="bag__letter">A</span><h2 class="bag__ttl">時短で<br>楽ちん福袋</h2></div>
     <p class="bag__catch">忙しい日のごはんに。温めるだけで<span class="uline">うなぎのごちそう！</span></p>
-    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/a-box.jpg" alt="時短で楽ちん福袋の中身" width="1000" height="1000" loading="lazy"></div>
+    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/a-box.jpg" alt="時短で楽ちん福袋の中身" width="1000" height="1000" loading="lazy"><span class="fbag" aria-hidden="true"><i class="fbag__q fbag__q--tl"></i><i class="fbag__q fbag__q--tr"></i><i class="fbag__q fbag__q--bl"></i><i class="fbag__q fbag__q--br"></i><span class="fbag__hd"></span><span class="fbag__sub">エントリー<em>A</em></span><span class="fbag__lb">福袋</span><span class="fbag__bits"><i style="--a:0deg;--d:136px;--c:#e8b22e"></i><i style="--a:24deg;--d:142px;--c:#ffe58f"></i><i style="--a:48deg;--d:116px;--c:#ffe58f"></i><i style="--a:72deg;--d:139px;--c:#ffe58f"></i><i style="--a:96deg;--d:183px;--c:#e8b22e"></i><i style="--a:120deg;--d:113px;--c:#ff5a6a"></i><i style="--a:144deg;--d:143px;--c:#e8b22e"></i><i style="--a:168deg;--d:117px;--c:#ff5a6a"></i><i style="--a:192deg;--d:115px;--c:#ffe58f"></i><i style="--a:216deg;--d:186px;--c:#ffe58f"></i><i style="--a:240deg;--d:156px;--c:#ff5a6a"></i><i style="--a:264deg;--d:114px;--c:#e8b22e"></i><i style="--a:288deg;--d:114px;--c:#e8b22e"></i><i style="--a:312deg;--d:133px;--c:#e8b22e"></i><i style="--a:336deg;--d:153px;--c:#fff"></i></span></span></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
@@ -678,7 +708,7 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.B</p>
     <div class="bag__head"><span class="bag__letter">B</span><h2 class="bag__ttl">食べ尽くせ！<br>うなぎ七変化福袋</h2></div>
     <p class="bag__catch">うなぎは自由な食べ物！あなたの<span class="uline">「推し食べ方」</span>を見つけて！</p>
-    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/b-box.jpg" alt="うなぎ七変化福袋の中身" width="1000" height="1000" loading="lazy"></div>
+    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/b-box.jpg" alt="うなぎ七変化福袋の中身" width="1000" height="1000" loading="lazy"><span class="fbag" aria-hidden="true"><i class="fbag__q fbag__q--tl"></i><i class="fbag__q fbag__q--tr"></i><i class="fbag__q fbag__q--bl"></i><i class="fbag__q fbag__q--br"></i><span class="fbag__hd"></span><span class="fbag__sub">エントリー<em>B</em></span><span class="fbag__lb">福袋</span><span class="fbag__bits"><i style="--a:0deg;--d:155px;--c:#e8b22e"></i><i style="--a:24deg;--d:118px;--c:#e8b22e"></i><i style="--a:48deg;--d:140px;--c:#ffe58f"></i><i style="--a:72deg;--d:155px;--c:#e8b22e"></i><i style="--a:96deg;--d:150px;--c:#ff5a6a"></i><i style="--a:120deg;--d:172px;--c:#ff5a6a"></i><i style="--a:144deg;--d:157px;--c:#ff5a6a"></i><i style="--a:168deg;--d:139px;--c:#e8b22e"></i><i style="--a:192deg;--d:174px;--c:#e8b22e"></i><i style="--a:216deg;--d:117px;--c:#fff"></i><i style="--a:240deg;--d:152px;--c:#fff"></i><i style="--a:264deg;--d:168px;--c:#fff"></i><i style="--a:288deg;--d:159px;--c:#ffe58f"></i><i style="--a:312deg;--d:119px;--c:#ff5a6a"></i><i style="--a:336deg;--d:123px;--c:#fff"></i></span></span></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
@@ -717,7 +747,7 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.C</p>
     <div class="bag__head"><span class="bag__letter">C</span><h2 class="bag__ttl">1週間の主役は<br>これで決まり！福袋</h2></div>
     <p class="bag__catch"><span>「今日、何食べたい？」「なんでもいいよ〜！」</span><span>…それが<span class="uline">一番困るのよ！</span></span></p>
-    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/c-box.jpg" alt="1週間の主役福袋の中身" width="1000" height="1000" loading="lazy"></div>
+    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/c-box.jpg" alt="1週間の主役福袋の中身" width="1000" height="1000" loading="lazy"><span class="fbag" aria-hidden="true"><i class="fbag__q fbag__q--tl"></i><i class="fbag__q fbag__q--tr"></i><i class="fbag__q fbag__q--bl"></i><i class="fbag__q fbag__q--br"></i><span class="fbag__hd"></span><span class="fbag__sub">エントリー<em>C</em></span><span class="fbag__lb">福袋</span><span class="fbag__bits"><i style="--a:0deg;--d:122px;--c:#ff5a6a"></i><i style="--a:24deg;--d:144px;--c:#ffe58f"></i><i style="--a:48deg;--d:171px;--c:#fff"></i><i style="--a:72deg;--d:137px;--c:#fff"></i><i style="--a:96deg;--d:158px;--c:#ff5a6a"></i><i style="--a:120deg;--d:116px;--c:#ffe58f"></i><i style="--a:144deg;--d:186px;--c:#ff5a6a"></i><i style="--a:168deg;--d:166px;--c:#ffe58f"></i><i style="--a:192deg;--d:115px;--c:#fff"></i><i style="--a:216deg;--d:162px;--c:#ff5a6a"></i><i style="--a:240deg;--d:133px;--c:#ff5a6a"></i><i style="--a:264deg;--d:181px;--c:#fff"></i><i style="--a:288deg;--d:112px;--c:#ff5a6a"></i><i style="--a:312deg;--d:138px;--c:#ffe58f"></i><i style="--a:336deg;--d:149px;--c:#e8b22e"></i></span></span></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
@@ -759,7 +789,7 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.D</p>
     <div class="bag__head"><span class="bag__letter">D</span><h2 class="bag__ttl">おすすめ<br>ボリューム福袋</h2></div>
     <p class="bag__catch">見た目からして大満足！<span class="uline">ふっくら肉厚</span>のメガサイズ。</p>
-    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/d-box.jpg" alt="おすすめボリューム福袋の中身" width="1000" height="1000" loading="lazy"></div>
+    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/d-box.jpg" alt="おすすめボリューム福袋の中身" width="1000" height="1000" loading="lazy"><span class="fbag" aria-hidden="true"><i class="fbag__q fbag__q--tl"></i><i class="fbag__q fbag__q--tr"></i><i class="fbag__q fbag__q--bl"></i><i class="fbag__q fbag__q--br"></i><span class="fbag__hd"></span><span class="fbag__sub">エントリー<em>D</em></span><span class="fbag__lb">福袋</span><span class="fbag__bits"><i style="--a:0deg;--d:171px;--c:#e8b22e"></i><i style="--a:24deg;--d:169px;--c:#ff5a6a"></i><i style="--a:48deg;--d:141px;--c:#ff5a6a"></i><i style="--a:72deg;--d:116px;--c:#ff5a6a"></i><i style="--a:96deg;--d:142px;--c:#fff"></i><i style="--a:120deg;--d:181px;--c:#ff5a6a"></i><i style="--a:144deg;--d:179px;--c:#fff"></i><i style="--a:168deg;--d:167px;--c:#fff"></i><i style="--a:192deg;--d:165px;--c:#ff5a6a"></i><i style="--a:216deg;--d:187px;--c:#e8b22e"></i><i style="--a:240deg;--d:117px;--c:#e8b22e"></i><i style="--a:264deg;--d:129px;--c:#e8b22e"></i><i style="--a:288deg;--d:111px;--c:#e8b22e"></i><i style="--a:312deg;--d:131px;--c:#ffe58f"></i><i style="--a:336deg;--d:122px;--c:#fff"></i></span></span></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
@@ -791,7 +821,7 @@ section[id]{scroll-margin-top:60px}
     <p class="bag__no">エントリーNo.E</p>
     <div class="bag__head"><span class="bag__letter">E</span><h2 class="bag__ttl">社長の<br>ごちそう福袋</h2></div>
     <p class="bag__catch">うなぎ屋のうなぎに、<span class="uline">旬のズワイガニ</span>まで。</p>
-    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/e-box.jpg" alt="社長のごちそう福袋の中身" width="1000" height="1000" loading="lazy"></div>
+    <div class="ph ph--item bag__img is-photo is-sq"><img src="images/staff/e-box.jpg" alt="社長のごちそう福袋の中身" width="1000" height="1000" loading="lazy"><span class="fbag" aria-hidden="true"><i class="fbag__q fbag__q--tl"></i><i class="fbag__q fbag__q--tr"></i><i class="fbag__q fbag__q--bl"></i><i class="fbag__q fbag__q--br"></i><span class="fbag__hd"></span><span class="fbag__sub">エントリー<em>E</em></span><span class="fbag__lb">福袋</span><span class="fbag__bits"><i style="--a:0deg;--d:159px;--c:#fff"></i><i style="--a:24deg;--d:186px;--c:#ffe58f"></i><i style="--a:48deg;--d:147px;--c:#ff5a6a"></i><i style="--a:72deg;--d:142px;--c:#ff5a6a"></i><i style="--a:96deg;--d:118px;--c:#ff5a6a"></i><i style="--a:120deg;--d:115px;--c:#ffe58f"></i><i style="--a:144deg;--d:189px;--c:#ff5a6a"></i><i style="--a:168deg;--d:123px;--c:#fff"></i><i style="--a:192deg;--d:158px;--c:#ffe58f"></i><i style="--a:216deg;--d:110px;--c:#e8b22e"></i><i style="--a:240deg;--d:153px;--c:#fff"></i><i style="--a:264deg;--d:159px;--c:#ffe58f"></i><i style="--a:288deg;--d:180px;--c:#ff5a6a"></i><i style="--a:312deg;--d:122px;--c:#fff"></i><i style="--a:336deg;--d:186px;--c:#fff"></i></span></span></div>
     <div class="bag__body">
       <div class="inbox">
         <p class="inbox__l">福袋の中身</p>
@@ -949,6 +979,18 @@ var RANKING = [];
   }
   if (!('IntersectionObserver' in window)) { run(); return; }
   new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) run(); }); }, {threshold:.35}).observe(board);
+})();
+
+// 福袋の紙袋：画面に6割入ると0.9秒後にはじける（タップでも即はじける）
+(function(){
+  var bags=document.querySelectorAll(".fbag");if(!bags.length)return;
+  function pop(b){if(b.classList.contains("is-pop"))return;b.classList.add("is-pop");setTimeout(function(){b.classList.add("is-gone")},900)}
+  [].forEach.call(bags,function(b){b.addEventListener("click",function(e){e.preventDefault();pop(b)})});
+  if(!("IntersectionObserver" in window)){[].forEach.call(bags,pop);return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);var b=e.target;setTimeout(function(){pop(b)},900);
+  })},{threshold:.6});
+  [].forEach.call(bags,function(b){io.observe(b)});
 })();
 </script>
 </body>
