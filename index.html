@@ -256,7 +256,7 @@ section[id]{scroll-margin-top:60px}
 /* ========== PC：両脇レール（家具のソムリエBF型） ========== */
 .side{display:none}
 @media (min-width:1180px){
-  body{background:radial-gradient(circle,rgba(255,214,120,.28) 0 1.6px,transparent 2.4px) 0 0/22px 22px,linear-gradient(165deg,#7d0a07 0%,#5c0605 55%,#3d0403 100%) fixed;background-attachment:fixed}
+  body{background:radial-gradient(circle,rgba(255,236,190,.16) 0 1.4px,transparent 2.2px) 0 0/26px 26px,linear-gradient(165deg,#ec4a3c 0%,#dc3226 55%,#c8261b 100%) fixed;background-attachment:fixed}
   .page{position:relative;z-index:3;box-shadow:0 0 0 4px #ffd45a,0 0 0 8px #000,0 0 40px rgba(0,0,0,.45)}
   .side{display:flex;overflow-y:auto;scrollbar-width:none;position:fixed;top:0;bottom:0;width:calc(50% - var(--col)/2);align-items:center;justify-content:center;padding:24px 28px;color:#fff;z-index:2}
   .side-l{left:0}.side-r{right:0}
@@ -500,6 +500,8 @@ section[id]{scroll-margin-top:60px}
 .lineup{grid-template-columns:repeat(6,minmax(0,1fr))}
 .lineup li{grid-column:span 2}
 .voice__txt q,.bag__catch{word-break:auto-phrase}
+.rank{position:relative;isolation:isolate;overflow:hidden;background:var(--stage);color:#fff;padding-top:0}
+.rank .board{margin-top:0}
 .lineup li:nth-child(4){grid-column:2/4}
 .list li:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
 @media (min-width:1180px){
@@ -526,6 +528,7 @@ section[id]{scroll-margin-top:60px}
       <a href="#bag-c"><span>C</span>1週間の主役福袋</a>
       <a href="#bag-d"><span>D</span>おすすめボリューム福袋</a>
       <a href="#bag-e"><span>E</span>社長のごちそう福袋</a>
+      <a class="g2" href="#rank"><span>位</span>途中経過ランキング</a>
       <a class="g2" href="#vote"><span>票</span>購入がそのまま一票に</a>
       <a class="g2" href="#gift"><span>賞</span>抽選で5,000円OFF</a>
     </nav>
@@ -598,6 +601,23 @@ section[id]{scroll-margin-top:60px}
         <p class="lu__say">うなぎも旬のカニも味わってほしい</p>
       </a></li>
     </ul>
+  </section>
+
+  <!-- ===== 途中経過ランキング（5名紹介のすぐ下） ===== -->
+  <section class="sec rank" id="rank">
+    <span class="stage" aria-hidden="true"></span>
+    <div class="board" id="board">
+      <p class="board__l">福袋ランキング <span>途中経過</span></p>
+      <p class="board__s">期間中、この掲示板で順位を発表します</p>
+      <div class="board__head" aria-hidden="true"><span>順位</span><span>福袋</span><span>福袋名</span></div>
+      <ol class="board__rows">
+        <li><span class="flap flap--rank">1<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
+        <li><span class="flap flap--rank">2<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
+        <li><span class="flap flap--rank">3<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
+        <li><span class="flap flap--rank">4<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
+        <li><span class="flap flap--rank">5<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
+      </ol>
+    </div>
   </section>
 
   <!-- 開催期間（日程が決まったら差し替え） -->
@@ -819,18 +839,6 @@ section[id]{scroll-margin-top:60px}
       </svg>
     </div>
     <p class="vote__txt">5つの福袋を<b>1か月限定</b>で販売。買っていただくことで、その福袋に<b>投票したこと</b>になります。期間中は途中経過もお知らせします。どの福袋が選ばれるのか、一緒に楽しみましょう！</p>
-    <div class="board" id="board">
-      <p class="board__l">福袋ランキング <span>途中経過</span></p>
-      <p class="board__s">期間中、この掲示板で順位を発表します</p>
-      <div class="board__head" aria-hidden="true"><span>順位</span><span>福袋</span><span>福袋名</span></div>
-      <ol class="board__rows">
-        <li><span class="flap flap--rank">1<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
-        <li><span class="flap flap--rank">2<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
-        <li><span class="flap flap--rank">3<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
-        <li><span class="flap flap--rank">4<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
-        <li><span class="flap flap--rank">5<small>位</small></span><span class="flap flap--ltr">？</span><span class="flap flap--name">発表をお楽しみに</span></li>
-      </ol>
-    </div>
   </section>
 
   <!-- ===== おまけの抽選 ===== -->
